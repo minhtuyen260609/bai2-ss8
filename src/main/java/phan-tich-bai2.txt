@@ -1,0 +1,31 @@
+BAI 2 - TRAI NGHIEM TOI TE CUA BO PHAN HR
+
+PHAN 1 - PHAN TICH
+
+He thong van quang loi 400 Bad Request du da co bindingResult.hasErrors()
+vi BindingResult dang dat sai vi tri trong danh sach tham so.
+
+Trong Spring MVC, BindingResult hoac Errors phai dung ngay sau doi tuong
+duoc validate bang @Valid.
+
+Code sai:
+
+public String saveEmployee(
+        @Valid @ModelAttribute("employee") EmployeeDto employee,
+        Model model,
+        BindingResult bindingResult) {
+
+Model dang chen vao giua employee va BindingResult, nen Spring khong gan
+ket qua validation cua employee vao bindingResult.
+
+Khi HR nhap age = 16, validation that bai xay ra ngay trong qua trinh
+binding request. Luc nay Spring nem exception truoc khi chay vao if
+(bindingResult.hasErrors()), nen he thong hien trang trang 400 Bad Request
+thay vi quay lai form.
+
+Ket luan:
+- Loi nam o thu tu tham so trong Controller.
+- BindingResult phai dat ngay sau @Valid @ModelAttribute("employee") EmployeeDto employee.
+- Khi sua dung, neu validate fail thi method se return "employee-form".
+- Thymeleaf se hien duoc thong bao loi mau do tai truong age neu template
+  dung th:errors va #fields.hasErrors("age").
